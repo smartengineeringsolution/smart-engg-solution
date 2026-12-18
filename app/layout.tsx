@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
@@ -195,9 +196,17 @@ export default function RootLayout({
         <JsonLd data={businessJsonLd} />
         <SiteHeader />
         <main id="main">{children}</main>
+        
         <SiteFooter />
         <WhatsAppFloat />
+
+        <Script
+          data-goatcounter="https://smartengineeringsolution.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
       </body>
+
     </html>
   );
 }
