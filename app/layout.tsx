@@ -11,6 +11,7 @@ import { sectors } from "@/data/sectors";
 import { site } from "@/data/site";
 import { systems } from "@/data/systems";
 import { siteUrl } from "@/lib/seo";
+import { VisitorCounter } from "@/components/visitor-counter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -197,8 +198,9 @@ export default function RootLayout({
         <SiteHeader />
         <main id="main">{children}</main>
         
-        <SiteFooter />
-        <WhatsAppFloat />
+       <SiteFooter />
+<VisitorCounter />
+<WhatsAppFloat />
 
         <Script
           data-goatcounter="https://smartengineeringsolution.goatcounter.com/count"
