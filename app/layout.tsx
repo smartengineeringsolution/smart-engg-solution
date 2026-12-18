@@ -12,6 +12,8 @@ import { site } from "@/data/site";
 import { systems } from "@/data/systems";
 import { siteUrl } from "@/lib/seo";
 import { VisitorCounter } from "@/components/visitor-counter";
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
+     crossorigin="anonymous"></script>
 
 const inter = Inter({
   subsets: ["latin"],
