@@ -1,18 +1,20 @@
+
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
+
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { JsonLd } from "@/components/json-ld";
+import { VisitorCounter } from "@/components/visitor-counter";
+
 import { coreServices } from "@/data/services";
 import { sectors } from "@/data/sectors";
 import { site } from "@/data/site";
 import { systems } from "@/data/systems";
 import { siteUrl } from "@/lib/seo";
-import { VisitorCounter } from "@/components/visitor-counter";
-
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,52 +27,6 @@ const manrope = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
-
-
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html
-      lang="en-IN"
-      data-scroll-behavior="smooth"
-      className={`${inter.variable} ${manrope.variable}`}
-    >
-      <body suppressHydrationWarning>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:outline focus:outline-2 focus:outline-ink"
-        >
-          Skip to content
-        </a>
-
-        <JsonLd data={businessJsonLd} />
-
-        <SiteHeader />
-
-        <main id="main">{children}</main>
-
-        <SiteFooter />
-        <VisitorCounter />
-        <WhatsAppFloat />
-
-        <Script
-          id="google-adsense"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-
-        <Script
-          data-goatcounter="https://smartengineeringsolution.goatcounter.com/count"
-          src="https://gc.zgo.at/count.js"
-          strategy="afterInteractive"
-        />
-      </body>
-    </html>
-  );
-}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -96,7 +52,9 @@ export const metadata: Metadata = {
   category: "HVAC contracting",
   keywords: [...site.primaryKeywords],
 
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+  },
 
   robots: {
     index: true,
@@ -116,12 +74,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Smart Engineering Solution | HVAC Contractor in Gorakhpur",
     description: site.description,
-    images: [{
-      url: "/og-image.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Smart Engineering Solution, HVAC contractor in Gorakhpur",
-    }],
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Smart Engineering Solution, HVAC contractor in Gorakhpur",
+      },
+    ],
   },
 
   twitter: {
@@ -155,10 +115,16 @@ const businessJsonLd = {
       url: siteUrl,
       telephone: `+91${site.people[0].phone}`,
       email: site.email,
-      image: [`${siteUrl}/images/showroom.jpg`, `${siteUrl}/images/aiims-gorakhpur.jpg`],
+
+      image: [
+        `${siteUrl}/images/showroom.jpg`,
+        `${siteUrl}/images/aiims-gorakhpur.jpg`,
+      ],
+
       logo: `${siteUrl}/icon.svg`,
       foundingDate: "2020-03-01",
       priceRange: "Project based",
+
       address: {
         "@type": "PostalAddress",
         streetAddress: "Gorakhnath Mandir, Ansari Road",
@@ -167,6 +133,7 @@ const businessJsonLd = {
         postalCode: "273015",
         addressCountry: "IN",
       },
+
       location: site.addresses.map((address) => ({
         "@type": "Place",
         name: `${site.name}, ${address.label}`,
@@ -178,6 +145,7 @@ const businessJsonLd = {
           addressCountry: "IN",
         },
       })),
+
       areaServed: [
         { "@type": "City", name: "Gorakhpur" },
         { "@type": "State", name: "Uttar Pradesh" },
@@ -185,12 +153,14 @@ const businessJsonLd = {
         { "@type": "Country", name: "India" },
         { "@type": "Country", name: "Nepal" },
       ],
+
       founder: {
         "@type": "Person",
         name: site.people[0].name,
         telephone: `+91${site.people[0].phone}`,
         jobTitle: site.people[0].role,
       },
+
       employee: [
         {
           "@type": "Person",
@@ -205,11 +175,22 @@ const businessJsonLd = {
           jobTitle: site.people[1].role,
         },
       ],
+
       identifier: [
-        { "@type": "PropertyValue", name: "GSTIN", value: site.gstin },
-        { "@type": "PropertyValue", name: "Udyam Registration Number", value: site.udyam },
+        {
+          "@type": "PropertyValue",
+          name: "GSTIN",
+          value: site.gstin,
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Udyam Registration Number",
+          value: site.udyam,
+        },
       ],
+
       knowsAbout: systems.map((system) => system.name),
+
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "HVAC contracting services",
@@ -224,15 +205,22 @@ const businessJsonLd = {
           },
         })),
       },
+
       additionalType: "https://www.wikidata.org/wiki/Q1058917",
-      disambiguatingDescription: sectors.map((sector) => sector.name).join(", "),
+
+      disambiguatingDescription: sectors
+        .map((sector) => sector.name)
+        .join(", "),
     },
+
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: site.name,
-      publisher: { "@id": `${siteUrl}/#business` },
+      publisher: {
+        "@id": `${siteUrl}/#business`,
+      },
       inLanguage: "en-IN",
     },
   ],
@@ -240,48 +228,42 @@ const businessJsonLd = {
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
- 
-return (
-  <html
-    lang="en-IN"
-    data-scroll-behavior="smooth"
-    className={`${inter.variable} ${manrope.variable}`}
-  >
-    <head>
-      <meta
-        name="google-adsense-account"
-        content="ca-pub-6117973137305453"
-      />
-
-      <Script
-        id="google-adsense"
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
-    </head>
-
-    <body suppressHydrationWarning>
-      {/* Aapka existing website content yahan same rahega */}
-    </body>
-  </html>
-);
-
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${manrope.variable}`}
+    >
+      <body suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:outline focus:outline-2 focus:outline-ink"
         >
           Skip to content
         </a>
+
         <JsonLd data={businessJsonLd} />
+
         <SiteHeader />
+
         <main id="main">{children}</main>
-        
-       <SiteFooter />
-<VisitorCounter />
-<WhatsAppFloat />
+
+        <SiteFooter />
+
+        <VisitorCounter />
+
+        <WhatsAppFloat />
+
+        <Script
+          id="google-adsense"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
 
         <Script
           data-goatcounter="https://smartengineeringsolution.goatcounter.com/count"
@@ -289,7 +271,6 @@ return (
           strategy="afterInteractive"
         />
       </body>
-
     </html>
   );
 }
