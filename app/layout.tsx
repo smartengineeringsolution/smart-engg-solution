@@ -26,71 +26,51 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  
-  verification: {
-    google: "y5W7Eadems31ZWHySw0gSRBcli7BA4YMz8aWSee0U4w",
-  },
 
-  other: {
-    "google-adsense-account": "ca-pub-6117973137305453",
-  },
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${manrope.variable}`}
+    >
+      <body suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:outline focus:outline-2 focus:outline-ink"
+        >
+          Skip to content
+        </a>
 
-};
+        <JsonLd data={businessJsonLd} />
 
-  other: {
-  "google-adsense-account": "ca-pub-6117973137305453",
-},
-  title: {
-    default: "Smart Engineering Solution | HVAC Contractor in Gorakhpur",
-    template: "%s | Smart Engineering Solution",
-  },
-  description: site.description,
-  applicationName: site.name,
-  authors: [{ name: site.name }],
-  creator: site.name,
-  publisher: site.name,
-  category: "HVAC contracting",
-  keywords: [...site.primaryKeywords],
-  alternates: { canonical: "/" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: siteUrl,
-    siteName: site.name,
-    title: "Smart Engineering Solution | HVAC Contractor in Gorakhpur",
-    description: site.description,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Smart Engineering Solution, HVAC contractor in Gorakhpur",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Smart Engineering Solution | HVAC Contractor in Gorakhpur",
-    description: site.description,
-    images: ["/og-image.jpg"],
-  },
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-  },
-};
+        <SiteHeader />
+
+        <main id="main">{children}</main>
+
+        <SiteFooter />
+        <VisitorCounter />
+        <WhatsAppFloat />
+
+        <Script
+          id="google-adsense"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+
+        <Script
+          data-goatcounter="https://smartengineeringsolution.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
+      </body>
+    </html>
+  );
+}
 
 export const viewport: Viewport = {
   width: "device-width",
