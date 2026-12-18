@@ -29,9 +29,6 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-
   verification: {
     google: "y5W7Eadems31ZWHySw0gSRBcli7BA4YMz8aWSee0U4w",
   },
@@ -40,7 +37,6 @@ export const metadata: Metadata = {
     "google-adsense-account": "ca-pub-6117973137305453",
   },
 
-  // आपका बाकी पुराना metadata वैसा ही रहेगा
 };
 
   other: {
