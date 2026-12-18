@@ -28,6 +28,9 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  other: {
+  "google-adsense-account": "ca-pub-6117973137305453",
+},
   title: {
     default: "Smart Engineering Solution | HVAC Contractor in Gorakhpur",
     template: "%s | Smart Engineering Solution",
