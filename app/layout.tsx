@@ -182,22 +182,34 @@ const businessJsonLd = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html
-  lang="en-IN"
-  data-scroll-behavior="smooth"
-  className={`${inter.variable} ${manrope.variable}`}
->
-  <head>
-    <Script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
-      crossOrigin="anonymous"
-      strategy="afterInteractive"
-    />
-  </head>
+ 
+return (
+  <html
+    lang="en-IN"
+    data-scroll-behavior="smooth"
+    className={`${inter.variable} ${manrope.variable}`}
+  >
+    <head>
+      <meta
+        name="google-adsense-account"
+        content="ca-pub-6117973137305453"
+      />
 
-  <body suppressHydrationWarning>
+      <Script
+        id="google-adsense"
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6117973137305453"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
+    </head>
+
+    <body suppressHydrationWarning>
+      {/* Aapka existing website content yahan same rahega */}
+    </body>
+  </html>
+);
+
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:outline focus:outline-2 focus:outline-ink"
